@@ -204,3 +204,20 @@ el monorepo.
   haya declarado.
 - Las dependencias no viven en la raíz "por defecto": viven donde se
   declaran.
+
+## Nota sobre el lockfile
+
+Esta plantilla **no incluye `pnpm-lock.yaml`** a propósito: un lockfile
+versionado en la plantilla quedaría obsoleto al instante y no aportaría
+nada a quien la clone.
+
+Cuando uses la plantilla para arrancar un proyecto real:
+
+1. Ejecuta `pnpm install` desde la raíz.
+2. **Commitea el `pnpm-lock.yaml`** que se genera. Tu proyecto sí debe
+   versionarlo — garantiza instalaciones reproducibles entre máquinas y
+   en CI.
+3. En CI usa `pnpm install --frozen-lockfile` para fallar si el lock no
+   coincide con los `package.json`.
+
+El `pnpm-lock.yaml` **no** debe añadirse a `.gitignore`.
